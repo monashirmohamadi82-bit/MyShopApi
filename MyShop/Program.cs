@@ -45,6 +45,8 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
+
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -52,6 +54,24 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
 
 }
+
+// این پایین رو اضافه کن (قبل از app.Run())
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+    //dbContext.Database.EnsureCreated();  // دیتابیس رو اگر نیست میسازه
+    try
+    {
+        dbContext.Database.EnsureCreated();
+    }
+    catch (Microsoft.Data.SqlClient.SqlException ex) when (ex.Number == 1801)
+    {
+        // دیتابیس قبلاً وجود داشته، کاری نکن
+        Console.WriteLine("Database already existed, skipping creation.");
+    }
+}
+
 
 app.UseHttpsRedirection();
 app.UseAuthentication();

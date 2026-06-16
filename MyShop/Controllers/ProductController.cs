@@ -26,7 +26,15 @@ namespace MyShop.Controllers
             mapper=_mapper;
         }
 
-        
+
+        [Authorize]
+        [HttpGet("test")]
+        public IActionResult Test()
+        {
+            return Ok("Authenticated successfully");
+        }
+
+
         ///select all product
         [HttpGet]
         public async Task<ActionResult<List<ProductDto>>> GetProducts()

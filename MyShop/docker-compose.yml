@@ -1,0 +1,31 @@
+# services:
+#   myshop-api:
+#     build: .
+#     ports:
+#       - "8080:8080"
+#     environment:
+#       Jwt__Key: THIS_IS_MY_SUPER_SECRET_KEY_FOR_JWT_1234567890
+
+services:
+  myshop-api:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - sqlserver
+    environment:
+      Jwt__Key: THIS_IS_MY_SUPER_SECRET_KEY_FOR_JWT_1234567890
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=ShopDb;User Id=sa;Password=MyStrongPass123!;TrustServerCertificate=True;"
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "MyStrongPass123!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+volumes:
+  sql_data:

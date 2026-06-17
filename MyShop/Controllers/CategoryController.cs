@@ -53,7 +53,7 @@ namespace MyShop.Controllers
         }
 
         ///add category
-        [Authorize(Roles ="Admin")]
+        [Authorize]
         [HttpPost]
 
         public async Task<ActionResult> CraeteCategory(CategoryDto _categoryDto)
@@ -68,7 +68,7 @@ namespace MyShop.Controllers
 
 
         //delete category
-        [Authorize(Roles = "Admin")]
+        [Authorize]
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteCategory(int id)
         {

@@ -9,5 +9,9 @@ namespace MyShop.Dto
 
         [Range(1,100000)]
         public float Price { get; set; }
+
+        [Required]
+        public int CategoryId { get; set; }
+        
     }
 }

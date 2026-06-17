@@ -28,10 +28,10 @@ namespace MyShop.Controllers
 
 
         [Authorize]
-        [HttpGet("test")]
+        [HttpGet("testException")]
         public IActionResult Test()
         {
-            return Ok("Authenticated successfully");
+            throw new Exception("This is a test error!");
         }
 
 
@@ -116,19 +116,37 @@ namespace MyShop.Controllers
 
 
         ///add product
-        [Authorize(Roles ="Admin")]
-            [HttpPost]
-        public async Task<ActionResult> CreatProduct(CreateProductDto _product) {
+        //[Authorize]
+        //    [HttpPost]
+        //public async Task<ActionResult> CreatProduct(CreateProductDto _product) {
 
-            var product = mapper.Map<Product>(_product);
-            dbContext.Product.Add(product);
-            await dbContext.SaveChangesAsync();
-            return Ok(product);
+        //    var product = mapper.Map<Product>(_product);
+        //    dbContext.Product.Add(product);
+        //    await dbContext.SaveChangesAsync();
+        //    return Ok(product);
 
+        //}
+
+        [Authorize]
+        [HttpPost]
+        public async Task<ActionResult> CreatProduct(CreateProductDto _product)
+        {
+            
+                var product = mapper.Map<Product>(_product);
+
+                dbContext.Product.Add(product);
+
+                await dbContext.SaveChangesAsync();
+
+                return Ok(product);
+            
+          
+            
+            
         }
 
         //delete Product
-        [Authorize(Roles = "Admin")]
+        [Authorize]
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteProduct(int id) {
             var product = await dbContext.Product.FindAsync(id);
